@@ -1,4 +1,4 @@
-package io.github.franciscopaulinoq;
+package io.github.franciscopaulinoq.model;
 
 public class GridNode {
     private int x;

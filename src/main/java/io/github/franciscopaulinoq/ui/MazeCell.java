@@ -1,5 +1,7 @@
-package io.github.franciscopaulinoq;
+package io.github.franciscopaulinoq.ui;
 
+import io.github.franciscopaulinoq.model.GridNode;
+import io.github.franciscopaulinoq.model.NodeType;
 import javafx.scene.control.Label;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;

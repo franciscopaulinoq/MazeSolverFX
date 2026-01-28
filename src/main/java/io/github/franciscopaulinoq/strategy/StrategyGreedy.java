@@ -1,4 +1,7 @@
-package io.github.franciscopaulinoq;
+package io.github.franciscopaulinoq.strategy;
+
+import io.github.franciscopaulinoq.model.GridNode;
+import io.github.franciscopaulinoq.model.NodeType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,10 +11,10 @@ import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Set;
 
-public class StrategyAStar implements PathfinderStrategy {
+public class StrategyGreedy implements PathfinderStrategy {
     @Override
     public String getName() {
-        return "A* (A-Star)";
+        return "Busca Gulosa (Greedy)";
     }
 
     @Override
@@ -23,7 +26,7 @@ public class StrategyAStar implements PathfinderStrategy {
             }
         }
 
-        PriorityQueue<GridNode> openSet = new PriorityQueue<>(Comparator.comparingDouble(n -> (n.getGCost() + n.getHCost())));
+        PriorityQueue<GridNode> openSet = new PriorityQueue<>(Comparator.comparingDouble(GridNode::getHCost));
         Set<GridNode> closedSet = new HashSet<>();
 
         start.setGCost(0);
@@ -33,7 +36,7 @@ public class StrategyAStar implements PathfinderStrategy {
         while (!openSet.isEmpty()) {
             GridNode current = openSet.poll();
 
-            if (current.equals(goal)) {
+            if (current == goal) {
                 return reconstructPath(current);
             }
 
@@ -44,19 +47,11 @@ public class StrategyAStar implements PathfinderStrategy {
                     continue;
                 }
 
-                double tentativeGCost = current.getGCost() + 1;
-
-                if (tentativeGCost < neighbor.getGCost()) {
+                if (neighbor.getGCost() == Double.MAX_VALUE) {
                     neighbor.setParent(current);
-                    neighbor.setGCost(tentativeGCost);
+                    neighbor.setGCost(1);
                     neighbor.setHCost(calculateHeuristic(neighbor, goal));
-
-                    if (!openSet.contains(neighbor)) {
-                        openSet.add(neighbor);
-                    } else {
-                        openSet.remove(neighbor);
-                        openSet.add(neighbor);
-                    }
+                    openSet.add(neighbor);
                 }
             }
         }
@@ -77,7 +72,7 @@ public class StrategyAStar implements PathfinderStrategy {
         return path;
     }
 
-    private static List<GridNode> getNeighbors(GridNode[][] grid, GridNode node) {
+    private List<GridNode> getNeighbors(GridNode[][] grid, GridNode node) {
         List<GridNode> neighbors = new ArrayList<>();
         if (grid == null || grid.length == 0) return neighbors;
 

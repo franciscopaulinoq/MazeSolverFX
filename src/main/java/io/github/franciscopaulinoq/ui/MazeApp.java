@@ -1,5 +1,10 @@
-package io.github.franciscopaulinoq;
+package io.github.franciscopaulinoq.ui;
 
+import io.github.franciscopaulinoq.model.GridNode;
+import io.github.franciscopaulinoq.model.NodeType;
+import io.github.franciscopaulinoq.strategy.PathfinderStrategy;
+import io.github.franciscopaulinoq.strategy.StrategyAStar;
+import io.github.franciscopaulinoq.strategy.StrategyGreedy;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;

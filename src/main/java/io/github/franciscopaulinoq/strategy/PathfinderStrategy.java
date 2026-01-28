@@ -1,4 +1,6 @@
-package io.github.franciscopaulinoq;
+package io.github.franciscopaulinoq.strategy;
+
+import io.github.franciscopaulinoq.model.GridNode;
 
 import java.util.List;
 
